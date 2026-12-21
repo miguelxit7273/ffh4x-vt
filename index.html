@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090911">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FFH4X VT">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FFH4X VT</title>
+<style>
+:root{--a:#ff3158;--bg:#090911;--p:#171725;--line:#303044;--muted:#a4a4b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#43203c,transparent 45%),var(--bg);color:#f7f7fb;font:15px -apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
+main{max-width:700px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(35px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--a),#873cff);display:grid;place-items:center;font-weight:900}
+h1{font-size:19px;margin:0;letter-spacing:1px}small,.muted{color:var(--muted)}.tag{font-size:10px;border:1px solid var(--line);padding:7px 9px;border-radius:30px}
+.card{background:linear-gradient(145deg,#1b1b2a,#12121d);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.hero{text-align:center;padding:32px 18px}.hero .logo{margin:auto;width:60px;height:60px;font-size:20px}.hero h2{font-size:28px;margin:12px 0}.hero p,.note{color:var(--muted);line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,var(--a),#873cff);font-weight:850;margin-top:10px}.secondary,.tab,.profile{background:#222235;border:1px solid var(--line);border-radius:11px;padding:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.tab{font-size:12px;padding:11px 4px}.tab.active,.profile.active{border-color:var(--a);background:#332235}
+h3{font-size:16px;margin:0 0 14px}.control{margin:17px 0}.head{display:flex;justify-content:space-between;margin-bottom:8px}.value{color:var(--a);font-weight:800}input[type=range]{width:100%;accent-color:var(--a)}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.profile{padding:13px 4px;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--a)}
+.swatches{display:flex;gap:12px}.swatch{width:36px;height:36px;border-radius:50%;border:2px solid #ffffff66}
+.hidden{display:none!important}.note{font-size:12px}.status{text-align:center;color:#a9f5c4;min-height:22px;margin-top:10px}.foot{text-align:center;color:#77788e;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="logo">VT</div><div><h1>FFH4X VT</h1><small>PAINEL VISUAL · V1.1</small></div></div><span class="tag">DEMO</span></header>
+<section id="welcome" class="card hero"><div class="logo">VT</div><h2>FFH4X <span style="color:var(--a)">VT</span></h2><p>Painel visual de preferências, feito para abrir no navegador do iPhone.</p><button class="primary" id="enter">ABRIR PAINEL</button><p class="note">Protótipo independente: não injeta códigos, não altera o Free Fire e não oferece trapaças.</p></section>
+<section id="app" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><b>Painel principal</b><br><small>Configurações demonstrativas</small></div><button class="secondary" id="hide">Esconder</button></div>
+<nav class="tabs"><button class="tab active" data-page="aim">Mira</button><button class="tab" data-page="hud">HUD</button><button class="tab" data-page="theme">Temas</button><button class="tab" data-page="about">Sobre</button></nav>
+<section class="card page" id="aim"><h3>Sensibilidade de exemplo</h3><div id="sliders"></div><h3 style="margin-top:22px">Perfis de toque</h3><div class="profiles"><button class="profile active">Equilibrado</button><button class="profile">Suave</button><button class="profile">Rápido</button></div><p class="note">Valores ilustrativos. Ajuste as opções reais nas configurações oficiais do jogo.</p></section>
+<section class="card page hidden" id="hud"><h3>Layout demonstrativo</h3><div class="control"><div class="head"><label>Tamanho do botão</label><b class="value" id="sizev">55%</b></div><input id="size" type="range" min="10" max="100" value="55"></div><div class="control"><div class="head"><label>Opacidade do HUD</label><b class="value" id="opv">80%</b></div><input id="op" type="range" min="10" max="100" value="80"></div><div class="row">Mostrar dicas <input type="checkbox" checked></div></section>
+<section class="card page hidden" id="theme"><h3>Cor do painel</h3><div class="swatches"><button class="swatch" style="background:#ff3158" data-c="#ff3158"></button><button class="swatch" style="background:#278cff" data-c="#278cff"></button><button class="swatch" style="background:#a34cff" data-c="#a34cff"></button><button class="swatch" style="background:#19c98b" data-c="#19c98b"></button></div><div class="row">Efeito de brilho <input type="checkbox" checked></div></section>
+<section class="card page hidden" id="about"><h3>Sobre</h3><div class="row">Versão <b>1.1</b></div><div class="row">Integração com Free Fire <b>Não disponível</b></div><button class="secondary" id="reset" style="width:100%;margin-top:12px">Restaurar valores</button></section>
+<section class="card"><h3>Aplicar preferências</h3><p class="muted">Animação demonstrativa local, sem enviar comandos ao jogo.</p><button class="primary" id="apply">APLICAR CONFIGURAÇÕES</button><div class="status" id="status"></div></section>
+<p class="note">Este painel funciona somente como página web independente.</p>
+</section><div id="reopen" class="hidden"><button class="primary" id="show">MOSTRAR PAINEL</button></div><div class="foot">FFH4X VT · VISUAL DEMO</div>
+</main>
+<script>
+const defaults=[["Geral",190],["Ponto vermelho",185],["Mira 2x",175],["Mira 4x",165],["Precisão",100],["Visão livre",150]];
+const sliderBox=document.getElementById('sliders');
+defaults.forEach(([name,val],i)=>{let d=document.createElement('div');d.className='control';d.innerHTML=`<div class="head"><label>${name}</label><b class="value" id="val${i}">${val}</b></div><input id="s${i}" type="range" min="0" max="200" value="${val}">`;sliderBox.append(d);d.querySelector('input').oninput=e=>document.getElementById('val'+i).textContent=e.target.value});
+const $=id=>document.getElementById(id);
+$('enter').onclick=()=>{$('welcome').classList.add('hidden');$('app').classList.remove('hidden')};
+$('hide').onclick=()=>{$('app').classList.add('hidden');$('reopen').classList.remove('hidden')};
+$('show').onclick=()=>{$('reopen').classList.add('hidden');$('app').classList.remove('hidden')};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page))});
+document.querySelectorAll('.profile').forEach(b=>b.onclick=()=>{document.querySelectorAll('.profile').forEach(x=>x.classList.toggle('active',x===b))});
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>document.documentElement.style.setProperty('--a',b.dataset.c));
+[['size','sizev'],['op','opv']].forEach(([a,b])=>$(a).oninput=e=>$(b).textContent=e.target.value+'%');
+$('apply').onclick=()=>{let n=5,btn=$('apply');btn.disabled=true;btn.textContent='APLICANDO… 5';let t=setInterval(()=>{n--;btn.textContent=n?'APLICANDO… '+n:'CONCLUÍDO';if(!n){clearInterval(t);$('status').textContent='Preferências demonstrativas atualizadas.';setTimeout(()=>{btn.disabled=false;btn.textContent='APLICAR CONFIGURAÇÕES'},1300)}},700)};
+$('reset').onclick=()=>{defaults.forEach((x,i)=>{$('s'+i).value=x[1];$('val'+i).textContent=x[1]});$('size').value=55;$('sizev').textContent='55%';$('op').value=80;$('opv').textContent='80%';document.documentElement.style.setProperty('--a','#ff3158');$('status').textContent='Valores restaurados.'};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

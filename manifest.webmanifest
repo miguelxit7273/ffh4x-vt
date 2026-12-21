@@ -1,0 +1,9 @@
+{
+  "name": "FFH4X VT Visual Panel",
+  "short_name": "FFH4X VT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090911",
+  "theme_color": "#090911",
+  "description": "Painel visual independente de preferências."
+}
